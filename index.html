@@ -1,0 +1,100 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Card 💖</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffd6e8;
+  font-family:cursive;
+}/* CARD */ .card{ width:300px; height:200px; perspective:1000px; cursor:pointer; }
+
+.inner{ width:100%; height:100%; position:relative; transition:1s; transform-style:preserve-3d; }
+
+.card.flip .inner{ transform:rotateY(180deg); }
+
+.side{ position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:15px; display:flex; justify-content:center; align-items:center; box-shadow:0 10px 20px rgba(0,0,0,0.2); }
+
+.front{ background:#ffb6c1; } .back{ background:white; transform:rotateY(180deg); flex-direction:column; }
+
+/* ENVELOPE */ .envelope{ width:150px; height:100px; background:#ffc0cb; position:relative; border-radius:8px; margin-top:20px; }
+
+.flap{ position:absolute; width:0; height:0; border-left:75px solid transparent; border-right:75px solid transparent; border-bottom:50px solid #ff99aa; top:-50px; left:0; transform-origin:top; transition:1s; }
+
+.envelope.open .flap{ transform:rotateX(180deg); }
+
+/* LETTER */ .letter{ width:120px; background:white; position:absolute; top:30px; left:15px; padding:10px; border-radius:5px; text-align:center; opacity:0; transform:translateY(40px); transition:1s; }
+
+.envelope.open .letter{ opacity:1; transform:translateY(-80px); }
+
+/* HEART RAIN */ .heart{ position:fixed; top:-20px; animation:fall 3s linear forwards; }
+
+@keyframes fall{ to{ transform:translateY(110vh); opacity:0; } }
+
+</style>
+</head><body><div class="card" onclick="flipCard()">
+  <div class="inner" id="inner">
+    <div class="side front">
+      <h2>Tap to Open 💌</h2>
+    </div><div class="side back">
+  <h3>Click the Envelope 💖</h3>
+  <div class="envelope" id="env" onclick="openEnvelope(event)">
+    <div class="flap"></div>
+    <div class="letter" id="letter">
+      <h4>For You ❤️</h4>
+      <p>Dear tashneet,
+        I don't exactly remember when you became
+        my safe place but you did
+        you have given me happiness i did not 
+        ask for
+        you have made me blush
+        gave me butterflies
+        And that's when i understood
+        how precious you are to me
+        that's when i started loving you
+        only if you see your beauty 
+        in my eyes
+        even the galaxy would be ashamed
+        seeing the shine in my eyes after seeing you.</p>
+      <p>Happy Valentine's Day ❤️
+        from, your kitty
+      </p>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div><script>
+let flipped=false;
+
+function flipCard(){
+  if(!flipped){
+    document.getElementById("inner").parentElement.classList.add("flip");
+    flipped=true;
+  }
+}
+
+function openEnvelope(e){
+  e.stopPropagation();
+  let env=document.getElementById("env");
+  env.classList.add("open");
+  rainHearts();
+}
+
+function rainHearts(){
+  for(let i=0;i<25;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+}
+</script></body>
+</html>
